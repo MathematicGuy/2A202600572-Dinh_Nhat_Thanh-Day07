@@ -21,12 +21,12 @@ _m = importlib.import_module(PACKAGE_NAME)
 Document = getattr(_m, 'Document')
 EmbeddingStore = getattr(_m, 'EmbeddingStore')
 KnowledgeBaseAgent = getattr(_m, 'KnowledgeBaseAgent')
-_mock_embed = getattr(_m, '_mock_embed')
+_mock_embed = getattr(_m, 'get_active_embedder')()
 FixedSizeChunker = getattr(_m, 'FixedSizeChunker')
 SentenceChunker = getattr(_m, 'SentenceChunker')
 RecursiveChunker = getattr(_m, 'RecursiveChunker')
 ChunkingStrategyComparator = getattr(_m, 'ChunkingStrategyComparator')
-MockEmbedder = getattr(_m, 'MockEmbedder')
+get_active_embedder = getattr(_m, 'get_active_embedder')
 template = _m
 
 SAMPLE_TEXT = (
@@ -55,8 +55,8 @@ class TestClassBasedInterfaces(unittest.TestCase):
         self.assertTrue(all([FixedSizeChunker, SentenceChunker, RecursiveChunker, ChunkingStrategyComparator]))
 
     def test_mock_embedder_exists(self):
-        embedder = MockEmbedder()
-        self.assertEqual(len(embedder("hello")), 64)
+        embedder = get_active_embedder()
+        self.assertGreater(len(embedder("hello")), 0)
 
 
 class TestFixedSizeChunker(unittest.TestCase):

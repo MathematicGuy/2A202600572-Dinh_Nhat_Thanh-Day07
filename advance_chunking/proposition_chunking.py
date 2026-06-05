@@ -36,7 +36,7 @@ class PropositionGenerator:
     """
     Generates simple, atomic, self-contained propositions from long texts using LLMs.
     """
-    def __init__(self, model_name: str = "llama-3.1-70b-versatile", temperature: float = 0.0):
+    def __init__(self, model_name: str = "llama-3.3-70b-versatile", temperature: float = 0.0):
         # Configure API key
         groq_api_key = os.getenv("GROQ_API_KEY")
         if not groq_api_key:

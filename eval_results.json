@@ -1,0 +1,173 @@
+{
+  "queries_run": 15,
+  "avg_retrieval_cosine": 0.6977,
+  "avg_keyword_overlap": 0.7674,
+  "avg_semantic_similarity": 0.8515,
+  "results": [
+    {
+      "id": 1,
+      "law_type": "BHXH",
+      "query": "Điều kiện về thời gian đóng bảo hiểm xã hội để lao động nữ được hưởng chế độ thai sản khi sinh con là gì?",
+      "gold_answer": "Lao động nữ sinh con phải đóng bảo hiểm xã hội bắt buộc từ đủ 06 tháng trở lên trong thời gian 12 tháng liền kề trước khi sinh con. Trường hợp lao động nữ đã đóng bảo hiểm xã hội bắt buộc từ đủ 12 tháng trở lên mà khi mang thai phải nghỉ việc để dưỡng thai theo chỉ định của người hành nghề khám bệnh, chữa bệnh thì phải đóng bảo hiểm xã hội bắt buộc từ đủ 03 tháng trở lên trong thời gian 12 tháng liền kề trước khi sinh con.",
+      "retrieval_score": 0.741,
+      "top_1_preview": "Điều 50. Đối tượng và điều kiện hưởng chế độ thai sản  1. Đối tượng quy định tại các điểm a, b, c, d, i, k, l, m và n kh...",
+      "rag_answer": "Theo Điều 50 của Luật này, lao động nữ sinh con được hưởng chế độ thai sản khi đã đóng bảo hiểm xã hội bắt buộc từ đủ 06 tháng trở lên trong thời gian 12 tháng liền kề trước khi sinh con.",
+      "keyword_overlap": 0.612,
+      "semantic_similarity": 0.775
+    },
+    {
+      "id": 2,
+      "law_type": "BHXH",
+      "query": "Mức hưởng trợ cấp ốm đau một tháng của người lao động làm việc trong điều kiện bình thường được tính như thế nào?",
+      "gold_answer": "Mức hưởng trợ cấp ốm đau của người lao động làm việc trong điều kiện bình thường bằng 75% tiền lương làm căn cứ đóng bảo hiểm xã hội của tháng gần nhất trước tháng nghỉ việc hưởng chế độ ốm đau. Trường hợp phải nghỉ việc ngay trong tháng đầu tiên tham gia hoặc tháng tham gia trở lại thì tính trên tiền lương làm căn cứ đóng bảo hiểm xã hội của tháng đó.",
+      "retrieval_score": 0.703,
+      "top_1_preview": "Điều 45. Trợ cấp ốm đau  1. Mức hưởng trợ cấp ốm đau được tính theo tháng và tính trên căn cứ sau đây:  a) Tiền lương là...",
+      "rag_answer": "Mức hưởng trợ cấp ốm đau của người lao động làm việc trong điều kiện bình thường được tính như sau:\n\n- Nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm: 30 ngày\n- Nếu đã đóng từ đủ 15 năm đến dưới 30 năm: 40 ngày\n- Nếu đã đóng từ đủ 30 năm trở lên: 60 ngày\n\nMức hưởng trợ cấp ốm đau một tháng được tính theo tháng và dựa trên tiền lương làm căn cứ đóng bảo hiểm xã hội của tháng gần nhất trước tháng nghỉ việc hưởng chế độ ốm đau hoặc tiền lương làm căn cứ đóng bảo hiểm xã hội của tháng đầu tiên tham gia bảo hiểm xã hội hoặc tháng tham gia trở lại.\n\nMức hưởng trợ cấp ốm đau được tính như sau:\n\n- Bằng 75% tiền lương làm căn cứ đóng bảo hiểm xã hội nếu người lao động quy định tại khoản 1 Điều 43 và Điều 44 của Luật này.\n- Bằng 65% tiền lương làm căn cứ đóng bảo hiểm xã hội nếu đã đóng bảo hiểm xã hội bắt buộc từ đủ 30 năm trở lên.\n- Bằng 55% tiền lương làm căn cứ đóng bảo hiểm xã hội nếu đã đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm đến dưới 30 năm.\n- Bằng 50% tiền lương làm căn cứ đóng bảo hiểm xã hội nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm.",
+      "keyword_overlap": 0.88,
+      "semantic_similarity": 0.851
+    },
+    {
+      "id": 3,
+      "law_type": "BHXH",
+      "query": "Mức trợ cấp một lần khi nghỉ hưu được quy định như thế nào đối với người có số năm đóng bảo hiểm xã hội cao hơn mức tối đa hưởng lương hưu?",
+      "gold_answer": "Khi nghỉ hưu, lao động nam có thời gian đóng bảo hiểm xã hội cao hơn 35 năm, lao động nữ có thời gian đóng cao hơn 30 năm thì ngoài lương hưu còn được hưởng trợ cấp một lần. Mức hưởng trợ cấp một lần cho mỗi năm đóng cao hơn bằng 0,5 lần của mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội cho đến tuổi nghỉ hưu. Trường hợp người lao động đã đủ điều kiện hưởng lương hưu mà tiếp tục đóng bảo hiểm xã hội thì mức trợ cấp bằng 02 lần mức bình quân tiền lương cho mỗi năm đóng cao hơn kể từ sau thời điểm đủ tuổi nghỉ hưu đến thời điểm nghỉ hưu.",
+      "retrieval_score": 0.777,
+      "top_1_preview": "Điều 68. Trợ cấp một lần khi nghỉ hưu  1. Lao động nam có thời gian đóng bảo hiểm xã hội cao hơn 35 năm, lao động nữ có ...",
+      "rag_answer": "Theo Điều 68, mức trợ cấp một lần khi nghỉ hưu được quy định như sau:\n\n- Lao động nam có thời gian đóng bảo hiểm xã hội cao hơn 20 năm, lao động nữ có thời gian đóng bảo hiểm xã hội cao hơn 25 năm thì khi nghỉ hưu, ngoài lương hưu còn được hưởng trợ cấp một lần.\n\n- Mức hưởng trợ cấp một lần cho mỗi năm đóng cao hơn quy định tại khoản 1 Điều này bằng 0,5 lần của mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại Điều 72 của Luật này cho mỗi năm đóng cao hơn đến tuổi nghỉ hưu theo quy định của pháp luật.\n\n- Trường hợp người lao động đã đủ điều kiện hưởng lương hưu theo quy định tại Điều 64 và Điều 65 của Luật này mà tiếp tục đóng bảo hiểm xã hội thì mức trợ cấp bằng 02 lần của mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại Điều 72 của Luật này cho mỗi năm đóng cao hơn số năm quy định tại khoản 1 Điều này kể từ sau thời điểm đủ tuổi nghỉ hưu theo quy định của pháp luật đến thời điểm nghỉ hưu.",
+      "keyword_overlap": 0.967,
+      "semantic_similarity": 0.864
+    },
+    {
+      "id": 4,
+      "law_type": "BHXH",
+      "query": "Công dân Việt Nam cần đáp ứng điều kiện gì để được hưởng trợ cấp hưu trí xã hội?",
+      "gold_answer": "Công dân Việt Nam được hưởng trợ cấp hưu trí xã hội khi từ đủ 75 tuổi trở lên, không hưởng lương hưu hoặc trợ cấp bảo hiểm xã hội hằng tháng (trừ trường hợp Chính phủ quy định khác) và có văn bản đề nghị hưởng trợ cấp hưu trí xã hội. Đối với người từ đủ 70 tuổi đến dưới 75 tuổi thuộc hộ nghèo, hộ cận nghèo, nếu đáp ứng điều kiện không hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng và có văn bản đề nghị thì cũng được hưởng trợ cấp hưu trí xã hội.",
+      "retrieval_score": 0.644,
+      "top_1_preview": "Điều 21. Đối tượng và điều kiện hưởng trợ cấp hưu trí xã hội  1. Công dân Việt Nam được hưởng trợ cấp hưu trí xã hội khi...",
+      "rag_answer": "Công dân Việt Nam cần đáp ứng các điều kiện sau để được hưởng trợ cấp hưu trí xã hội:\n\n- Từ đủ 75 tuổi trở lên (điểm a, khoản 1, Điều 21)\n- Không hưởng lương hưu hoặc trợ cấp bảo hiểm xã hội hằng tháng, trừ trường hợp khác theo quy định của Chính phủ (điểm b, khoản 1, Điều 21)\n- Có văn bản đề nghị hưởng trợ cấp hưu trí xã hội (điểm c, khoản 1, Điều 21)\n\nHoặc\n\n- Từ đủ 70 tuổi đến dưới 75 tuổi thuộc hộ nghèo, hộ cận nghèo và đáp ứng đủ điều kiện quy định tại điểm b và điểm c khoản 1 Điều này (khoản 2, Điều 21)",
+      "keyword_overlap": 0.877,
+      "semantic_similarity": 0.905
+    },
+    {
+      "id": 5,
+      "law_type": "BHXH",
+      "query": "Mức trợ cấp mai táng đối với thân nhân của người lao động tham gia bảo hiểm xã hội bắt buộc bị chết là bao nhiêu?",
+      "gold_answer": "Mức trợ cấp mai táng bằng 10 lần mức tham chiếu tại tháng mà người lao động chết. Điều kiện để được nhận trợ cấp mai táng là người lao động có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 12 tháng trở lên; hoặc chết do tai nạn lao động, bệnh nghề nghiệp; hoặc đang hưởng, tạm dừng hưởng lương hưu, trợ cấp tai nạn lao động, bệnh nghề nghiệp hằng tháng đã nghỉ việc.",
+      "retrieval_score": 0.69,
+      "top_1_preview": "Điều 85. Trợ cấp mai táng  1. Người sau đây khi chết thì tổ chức, cá nhân lo mai táng được nhận một lần trợ cấp mai táng...",
+      "rag_answer": "Mức trợ cấp mai táng đối với thân nhân của người lao động tham gia bảo hiểm xã hội bắt buộc bị chết là 10 lần mức tham chiếu tại tháng mà người đó chết.",
+      "keyword_overlap": 0.418,
+      "semantic_similarity": 0.766
+    },
+    {
+      "id": 6,
+      "law_type": "Hon Nhan",
+      "query": "Nam và nữ phải đáp ứng điều kiện về độ tuổi như thế nào để được kết hôn hợp pháp?",
+      "gold_answer": "Để được kết hôn hợp pháp, nam phải từ đủ 20 tuổi trở lên và nữ phải từ đủ 18 tuổi trở lên.",
+      "retrieval_score": 0.637,
+      "top_1_preview": "Điều 8. Điều kiện kết hôn  1. Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây:  a) Nam từ đủ 20 tuổi trở l...",
+      "rag_answer": "Nam phải từ đủ 20 tuổi trở lên, nữ phải từ đủ 18 tuổi trở lên.",
+      "keyword_overlap": 0.588,
+      "semantic_similarity": 0.752
+    },
+    {
+      "id": 7,
+      "law_type": "Hon Nhan",
+      "query": "Tài sản chung của vợ chồng bao gồm những loại tài sản nào?",
+      "gold_answer": "Tài sản chung của vợ chồng gồm tài sản do vợ, chồng tạo ra, thu nhập do lao động, hoạt động sản xuất, kinh doanh, hoa lợi, lợi tức phát sinh từ tài sản riêng và thu nhập hợp pháp khác trong thời kỳ hôn nhân. Tài sản chung cũng bao gồm tài sản mà vợ chồng được thừa kế chung, tặng cho chung và tài sản khác mà vợ chồng thỏa thuận là tài sản chung. Quyền sử dụng đất có được sau khi kết hôn cũng là tài sản chung của vợ chồng, trừ trường hợp được thừa kế riêng, tặng cho riêng hoặc có được thông qua giao dịch bằng tài sản riêng.",
+      "retrieval_score": 0.727,
+      "top_1_preview": "Điều 33. Tài sản chung của vợ chồng  1. Tài sản chung của vợ chồng gồm tài sản do vợ, chồng tạo ra, thu nhập do lao động...",
+      "rag_answer": "Tài sản chung của vợ chồng bao gồm:\n\n- Tài sản do vợ, chồng tạo ra\n- Thu nhập do lao động, hoạt động sản xuất, kinh doanh, hoa lợi, lợi tức phát sinh từ tài sản riêng và thu nhập hợp pháp khác trong thời kỳ hôn nhân\n- Tài sản mà vợ chồng được thừa kế chung hoặc được tặng cho chung\n- Tài sản khác mà vợ chồng thỏa thuận là tài sản chung\n- Quyền sử dụng đất mà vợ, chồng có được sau khi kết hôn (trừ trường hợp vợ hoặc chồng được thừa kế riêng, được tặng cho riêng hoặc có được thông qua giao dịch bằng tài sản riêng)",
+      "keyword_overlap": 0.984,
+      "semantic_similarity": 0.948
+    },
+    {
+      "id": 8,
+      "law_type": "Hon Nhan",
+      "query": "Vợ chồng có quyền nhờ người mang thai hộ vì mục đích nhân đạo khi đáp ứng đủ các điều kiện nào?",
+      "gold_answer": "Vợ chồng có quyền nhờ người mang thai hộ khi có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản. Đồng thời, vợ chồng đang không có con chung và đã được tư vấn về y tế, pháp lý, tâm lý. Việc mang thai hộ vì mục đích nhân đạo phải được thực hiện trên cơ sở tự nguyện của các bên và được lập thành văn bản.",
+      "retrieval_score": 0.704,
+      "top_1_preview": "Điều 95. Điều kiện mang thai hộ vì mục đích nhân đạo  1. Việc mang thai hộ vì mục đích nhân đạo phải được thực hiện trên...",
+      "rag_answer": "Vợ chồng có quyền nhờ người mang thai hộ vì mục đích nhân đạo khi đáp ứng đủ các điều kiện sau:\n\n- Có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản (Điều 95, điểm a);\n- Vợ chồng đang không có con chung (Điều 95, điểm b);\n- Đã được tư vấn về y tế, pháp lý, tâm lý (Điều 95, điểm c).",
+      "keyword_overlap": 0.766,
+      "semantic_similarity": 0.914
+    },
+    {
+      "id": 9,
+      "law_type": "Hon Nhan",
+      "query": "Quyền yêu cầu giải quyết ly hôn của người chồng bị hạn chế trong hoàn cảnh nào?",
+      "gold_answer": "Người chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.",
+      "retrieval_score": 0.745,
+      "top_1_preview": "Điều 51. Quyền yêu cầu giải quyết ly hôn  1. Vợ, chồng hoặc cả hai người có quyền yêu cầu Tòa án giải quyết ly hôn.  2. ...",
+      "rag_answer": "Quyền yêu cầu giải quyết ly hôn của người chồng bị hạn chế trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.",
+      "keyword_overlap": 0.957,
+      "semantic_similarity": 0.856
+    },
+    {
+      "id": 10,
+      "law_type": "Hon Nhan",
+      "query": "Khi ly hôn, con dưới 36 tháng tuổi sẽ được giao cho ai trực tiếp nuôi dưỡng?",
+      "gold_answer": "Con dưới 36 tháng tuổi được giao cho người mẹ trực tiếp nuôi. Tuy nhiên, nếu người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con thì áp dụng ngoại lệ.",
+      "retrieval_score": 0.67,
+      "top_1_preview": "Điều 81. Việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con sau khi ly hôn  1. Sau khi ly hôn, cha mẹ vẫn có quyền, nghĩ...",
+      "rag_answer": "Theo Điều 81, khoản 3, con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con.",
+      "keyword_overlap": 0.822,
+      "semantic_similarity": 0.803
+    },
+    {
+      "id": 11,
+      "law_type": "Lao Dong",
+      "query": "Thời gian thử việc tối đa đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là bao nhiêu ngày?",
+      "gold_answer": "Thời gian thử việc đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là không quá 60 ngày.",
+      "retrieval_score": 0.64,
+      "top_1_preview": "Điều 25. Thời gian thử việc  Thời gian thử việc do hai bên thỏa thuận căn cứ vào tính chất và mức độ phức tạp của công v...",
+      "rag_answer": "Thời gian thử việc tối đa đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là 60 ngày.",
+      "keyword_overlap": 0.931,
+      "semantic_similarity": 0.953
+    },
+    {
+      "id": 12,
+      "law_type": "Lao Dong",
+      "query": "Người lao động có quyền đơn phương chấm dứt hợp đồng lao động mà không cần báo trước trong những trường hợp nào?",
+      "gold_answer": "Người lao động được đơn phương chấm dứt hợp đồng lao động không cần báo trước khi không được bố trí đúng công việc, địa điểm hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận; không được trả đủ lương hoặc trả lương không đúng hạn; bị ngược đãi, đánh đập, nhục mạ, cưỡng bức lao động. Các trường hợp khác bao gồm bị quấy rối tình dục tại nơi làm việc; lao động nữ mang thai phải nghỉ việc theo chỉ định; đủ tuổi nghỉ hưu; hoặc do người sử dụng lao động cung cấp thông tin không trung thực làm ảnh hưởng đến việc thực hiện hợp đồng lao động.",
+      "retrieval_score": 0.726,
+      "top_1_preview": "Điều 35. Quyền đơn phương chấm dứt hợp đồng lao động của người lao động  1. Người lao động có quyền đơn phương chấm dứt ...",
+      "rag_answer": "Người lao động có quyền đơn phương chấm dứt hợp đồng lao động mà không cần báo trước trong các trường hợp sau:\n\n- Không được bố trí theo đúng công việc, địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận (Điều 35, điểm a).\n\n- Không được trả đủ lương hoặc trả lương không đúng thời hạn (Điều 35, điểm b).\n\n- Bị người sử dụng lao động ngược đãi, đánh đập hoặc có lời nói, hành vi nhục mạ, hành vi làm ảnh hưởng đến sức khỏe, nhân phẩm, danh dự; bị cưỡng bức lao động (Điều 35, điểm c).\n\n- Bị quấy rối tình dục tại nơi làm việc (Điều 35, điểm d).\n\n- Lao động nữ mang thai phải nghỉ việc theo quy định (Điều 35, điểm đ).\n\n- Đủ tuổi nghỉ hưu theo quy định (Điều 35, điểm e).\n\n- Người sử dụng lao động cung cấp thông tin không trung thực theo quy định làm ảnh hưởng đến việc thực hiện hợp đồng lao động (Điều 35, điểm g).",
+      "keyword_overlap": 0.922,
+      "semantic_similarity": 0.899
+    },
+    {
+      "id": 13,
+      "law_type": "Lao Dong",
+      "query": "Tiền lương làm căn cứ tính trợ cấp thôi việc và trợ cấp mất việc làm được quy định như thế nào?",
+      "gold_answer": "Tiền lương để tính trợ cấp thôi việc và trợ cấp mất việc làm là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc hoặc mất việc làm.",
+      "retrieval_score": 0.669,
+      "top_1_preview": "Điều 47. Trợ cấp mất việc làm  1. Người sử dụng lao động trả trợ cấp mất việc làm cho người lao động đã làm việc thường ...",
+      "rag_answer": "Tiền lương làm căn cứ tính trợ cấp thôi việc và trợ cấp mất việc làm được quy định tại Điều 46 và Điều 47 của Bộ luật Lao động.\n\nCụ thể:\n\n- Tiền lương để tính trợ cấp thôi việc là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc (Điều 46, khoản 3).\n\n- Tiền lương để tính trợ cấp mất việc làm là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động mất việc làm (Điều 47, khoản 3).",
+      "keyword_overlap": 0.964,
+      "semantic_similarity": 0.815
+    },
+    {
+      "id": 14,
+      "law_type": "Lao Dong",
+      "query": "Người sử dụng lao động được quyền tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động tối đa bao nhiêu ngày trong một năm?",
+      "gold_answer": "Khi gặp khó khăn đột xuất hoặc do nhu cầu sản xuất, kinh doanh, người sử dụng lao động được quyền tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động nhưng không được quá 60 ngày làm việc cộng dồn trong 01 năm. Trường hợp muốn chuyển người lao động làm công việc khác quá 60 ngày làm việc cộng dồn trong 01 năm thì chỉ được thực hiện khi người lao động đồng ý bằng văn bản.",
+      "retrieval_score": 0.679,
+      "top_1_preview": "Điều 29. Chuyển người lao động làm công việc khác so với hợp đồng lao động  1. Khi gặp khó khăn đột xuất do thiên tai, h...",
+      "rag_answer": "Người sử dụng lao động được quyền tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động tối đa 60 ngày làm việc cộng dồn trong 01 năm.",
+      "keyword_overlap": 0.49,
+      "semantic_similarity": 0.819
+    },
+    {
+      "id": 15,
+      "law_type": "Lao Dong",
+      "query": "Thời hạn báo trước của người sử dụng lao động khi đơn phương chấm dứt hợp đồng lao động không xác định thời hạn là bao nhiêu ngày?",
+      "gold_answer": "Khi đơn phương chấm dứt hợp đồng lao động không xác định thời hạn trong các trường hợp luật định, người sử dụng lao động phải báo trước cho người lao động ít nhất 45 ngày. Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ. Lưu ý quy định báo trước này không áp dụng đối với trường hợp người lao động không có mặt tại nơi làm việc đúng hạn sau khi tạm hoãn hoặc tự ý bỏ việc không có lý do chính đáng 05 ngày liên tục trở lên.",
+      "retrieval_score": 0.713,
+      "top_1_preview": "Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động  1. Người sử dụng lao động có quyền đơn ...",
+      "rag_answer": "Thời hạn báo trước của người sử dụng lao động khi đơn phương chấm dứt hợp đồng lao động không xác định thời hạn là ít nhất 45 ngày.",
+      "keyword_overlap": 0.333,
+      "semantic_similarity": 0.852
+    }
+  ]
+}

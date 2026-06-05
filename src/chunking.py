@@ -177,7 +177,7 @@ class PropositionChunker(Chunker):
     Imports from advance_chunking/proposition_chunking.py on demand.
     """
 
-    def __init__(self, model_name: str = "llama-3.1-70b-versatile", temperature: float = 0.0) -> None:
+    def __init__(self, model_name: str = "llama-3.3-70b-versatile", temperature: float = 0.0) -> None:
         root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         if root_dir not in sys.path:
             sys.path.insert(0, root_dir)
@@ -187,6 +187,38 @@ class PropositionChunker(Chunker):
 
     def chunk(self, text: str) -> list[str]:
         return self.generator.generate(text)
+
+
+class ArticleChunker(Chunker):
+    """
+    Split legal texts into chunks based on Article boundaries (e.g., 'Điều 1:', 'Điều 2.').
+    """
+
+    def __init__(self, pattern: str = r'(?i)(?:^|\n)(Điều\s+\d+[:.]?)') -> None:
+        self.pattern = pattern
+
+    def chunk(self, text: str) -> list[str]:
+        if not text:
+            return []
+        
+        # Split text by Article headers but keep the delimiters
+        parts = re.split(self.pattern, text)
+        if len(parts) <= 1:
+            return [text.strip()]
+            
+        chunks = []
+        # First part might be chapter headers or preambles
+        first_part = parts[0].strip()
+        if first_part:
+            chunks.append(first_part)
+            
+        # The split pattern matches will be at odd indices, content at even indices
+        for i in range(1, len(parts), 2):
+            header = parts[i].strip()
+            content = parts[i+1].strip() if i+1 < len(parts) else ""
+            chunks.append(f"{header}\n{content}".strip())
+            
+        return chunks
 
 
 def _dot(a: list[float], b: list[float]) -> float:
@@ -216,11 +248,13 @@ class ChunkingStrategyComparator:
         fixed = FixedSizeChunker(chunk_size=chunk_size, overlap=0).chunk(text)
         sentence = SentenceChunker(max_sentences_per_chunk=3).chunk(text)
         recursive = RecursiveChunker(chunk_size=chunk_size).chunk(text)
+        article = ArticleChunker().chunk(text)
 
         strategies = {
             'fixed_size': fixed,
             'by_sentences': sentence,
-            'recursive': recursive
+            'recursive': recursive,
+            'article_based': article
         }
 
         result = {}

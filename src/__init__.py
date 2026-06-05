@@ -11,9 +11,8 @@ from .embeddings import (
     LOCAL_EMBEDDING_MODEL,
     OPENAI_EMBEDDING_MODEL,
     LocalEmbedder,
-    MockEmbedder,
     OpenAIEmbedder,
-    _mock_embed,
+    get_active_embedder,
 )
 from .models import Document
 from .store import EmbeddingStore
@@ -27,10 +26,9 @@ __all__ = [
     "compute_similarity",
     "EmbeddingStore",
     "KnowledgeBaseAgent",
-    "MockEmbedder",
     "LocalEmbedder",
     "OpenAIEmbedder",
-    "_mock_embed",
+    "get_active_embedder",
     "LOCAL_EMBEDDING_MODEL",
     "OPENAI_EMBEDDING_MODEL",
     "EMBEDDING_PROVIDER_ENV",

@@ -1,0 +1,30 @@
+{
+  "fixed_size": {
+    "total_chunks": 676,
+    "avg_length": 494.59,
+    "min_length": 96,
+    "max_length": 500,
+    "sample_preview": "Chương I\n\nNHỮNG QUY ĐỊNH CHUNG\n\nĐiều 1. Phạm vi điều chỉnh\n\nLuật này quy định về quyền, trách nhiệm của cơ quan, tổ chức, cá nhân đối với bảo hiểm xã ..."
+  },
+  "by_sentences": {
+    "total_chunks": 810,
+    "avg_length": 369.89,
+    "min_length": 36,
+    "max_length": 2620,
+    "sample_preview": "Chương I\n\nNHỮNG QUY ĐỊNH CHUNG\n\nĐiều 1. Phạm vi điều chỉnh\n\nLuật này quy định về quyền, trách nhiệm của cơ quan, tổ chức, cá nhân đối với bảo hiểm xã ..."
+  },
+  "recursive": {
+    "total_chunks": 781,
+    "avg_length": 384.02,
+    "min_length": 1,
+    "max_length": 500,
+    "sample_preview": "Chương I\n\nNHỮNG QUY ĐỊNH CHUNG\n\nĐiều 1. Phạm vi điều chỉnh\n\nLuật này quy định về quyền, trách nhiệm của cơ quan, tổ chức, cá nhân đối với bảo hiểm xã ..."
+  },
+  "article_based": {
+    "total_chunks": 333,
+    "avg_length": 903.33,
+    "min_length": 18,
+    "max_length": 7298,
+    "sample_preview": "Chương I\n\nNHỮNG QUY ĐỊNH CHUNG"
+  }
+}

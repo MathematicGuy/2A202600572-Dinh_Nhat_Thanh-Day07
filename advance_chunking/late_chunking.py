@@ -1,29 +1,48 @@
 import os
-import torch
 from pinecone import Pinecone, ServerlessSpec
 from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
 
+# Safe torch import
+try:
+    import torch
+    HAS_TORCH = True
+except ImportError:
+    HAS_TORCH = False
+
+
 class LateChunkingEmbedder:
     """
-    Client-side Late Chunking Embedder using Transformers and PyTorch.
-    It embeds the full document first to capture long-range contextual dependencies,
-    and then pools the token-level embeddings based on the chunk offsets.
+    Late Chunking Embedder.
+    If PyTorch/transformers are available, runs client-side contextual pooling.
+    Otherwise, calls the cloud JINA API for late-chunking embeddings.
     """
-    def __init__(self, model_name: str = "jinaai/jina-embeddings-v2-base-en"):
+    def __init__(self, model_name: str = "jina-embeddings-v5-text-small"):
         self.model_name = model_name
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.jina_api_key = os.getenv("JINA_API_KEY")
+        self._use_local = False
         
-        # Lazy imports to avoid heavy startup time if not needed immediately
-        from transformers import AutoModel, AutoTokenizer
-        
-        # Load model and tokenizer
-        # Note: trust_remote_code=True is required for Jina embeddings models
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
-        self.model = AutoModel.from_pretrained(model_name, trust_remote_code=True).to(self.device)
-        self.model.eval()
+        if HAS_TORCH:
+            try:    
+                self.device = "cuda" if torch.cuda.is_available() else "cpu"
+                # Lazy imports to avoid heavy startup time if not needed immediately
+                from transformers import AutoModel, AutoTokenizer
+                
+                # Map model name to local counterpart if using defaults
+                local_model = "jinaai/jina-embeddings-v2-small-en" if "small" in model_name else "jinaai/jina-embeddings-v2-base-en"
+                self.tokenizer = AutoTokenizer.from_pretrained(local_model, trust_remote_code=True)
+                self.model = AutoModel.from_pretrained(local_model, trust_remote_code=True).to(self.device)
+                self.model.eval()
+                self._use_local = True
+            except Exception as e:
+                print(f"[WARNING] Local torch model loading failed: {e}. Falling back to JINA API.", flush=True)
+                if not self.jina_api_key:
+                    raise ValueError(f"Local model load failed ({e}) and JINA_API_KEY is missing from .env.")
+        else:
+            if not self.jina_api_key:
+                raise ValueError("Torch is not installed and JINA_API_KEY is missing from .env.")
 
     def chunk_text_by_sentences(self, text: str) -> list[dict]:
         """
@@ -42,56 +61,79 @@ class LateChunkingEmbedder:
                 })
         return sentences
 
-    def embed_late_chunking(self, text: str, chunks: list[dict]) -> list[list[float]]:
+    def embed_late_chunking(self, text: str, chunks: list[dict], task: str = "retrieval.passage") -> list[list[float]]:
         """
         Embed the full text, then pool token embeddings based on chunk spans.
         Each chunk is dict containing keys: 'start_char', 'end_char', 'text'.
         """
-        # Tokenize the full document with offset mapping to align characters with token indices
-        inputs = self.tokenizer(
-            text,
-            return_tensors="pt",
-            return_offsets_mapping=True,
-            truncation=True,
-            max_length=8192  # Supported context length for Jina v2
-        )
-        
-        # Move inputs to device (except offset_mapping which is not supported by model forward)
-        offset_mapping = inputs.pop("offset_mapping")[0].cpu().numpy()
-        inputs = {k: v.to(self.device) for k, v in inputs.items()}
-        
-        with torch.no_grad():
-            model_output = self.model(**inputs)
-            # The first element is the sequence/token embeddings [1, sequence_length, embedding_dim]
-            token_embeddings = model_output[0][0] # shape: [sequence_length, embedding_dim]
+        if HAS_TORCH and self._use_local:
+            try:
+                # Tokenize the full document with offset mapping to align characters with token indices
+                inputs = self.tokenizer(
+                    text,
+                    return_tensors="pt",
+                    return_offsets_mapping=True,
+                    truncation=True,
+                    max_length=8192  # Supported context length for Jina v2
+                )
+                
+                # Move inputs to device (except offset_mapping which is not supported by model forward)
+                offset_mapping = inputs.pop("offset_mapping")[0].cpu().numpy()
+                inputs = {k: v.to(self.device) for k, v in inputs.items()}
+                
+                with torch.no_grad():
+                    model_output = self.model(**inputs)
+                    # The first element is the sequence/token embeddings [1, sequence_length, embedding_dim]
+                    token_embeddings = model_output[0][0] # shape: [sequence_length, embedding_dim]
 
-        chunk_embeddings = []
-        for chunk in chunks:
-            start_char = chunk["start_char"]
-            end_char = chunk["end_char"]
-            
-            # Find the token indices corresponding to character boundaries
-            token_indices = []
-            for idx, (tok_start, tok_end) in enumerate(offset_mapping):
-                # Skip padding or special tokens that have 0,0 mappings
-                if tok_start == 0 and tok_end == 0:
-                    continue
-                # If token overlap with the chunk boundaries, select it
-                if tok_start >= start_char and tok_end <= end_char:
-                    token_indices.append(idx)
-            
-            if len(token_indices) == 0:
-                # Fallback to mean pooling of all tokens if no exact match
-                chunk_emb = token_embeddings.mean(dim=0)
-            else:
-                # Mean pool the selected token embeddings for this chunk
-                chunk_emb = token_embeddings[token_indices].mean(dim=0)
-            
-            # Normalize vector
-            chunk_emb = chunk_emb / torch.norm(chunk_emb, p=2, dim=-1, keepdim=True)
-            chunk_embeddings.append(chunk_emb.cpu().tolist())
-            
-        return chunk_embeddings
+                chunk_embeddings = []
+                for chunk in chunks:
+                    start_char = chunk["start_char"]
+                    end_char = chunk["end_char"]
+                    
+                    # Find the token indices corresponding to character boundaries
+                    token_indices = []
+                    for idx, (tok_start, tok_end) in enumerate(offset_mapping):
+                        # Skip padding or special tokens that have 0,0 mappings
+                        if tok_start == 0 and tok_end == 0:
+                            continue
+                        # If token overlap with the chunk boundaries, select it
+                        if tok_start >= start_char and tok_end <= end_char:
+                            token_indices.append(idx)
+                    
+                    if len(token_indices) == 0:
+                        # Fallback to mean pooling of all tokens if no exact match
+                        chunk_emb = token_embeddings.mean(dim=0)
+                    else:
+                        # Mean pool the selected token embeddings for this chunk
+                        chunk_emb = token_embeddings[token_indices].mean(dim=0)
+                    
+                    # Normalize vector
+                    chunk_emb = chunk_emb / torch.norm(chunk_emb, p=2, dim=-1, keepdim=True)
+                    chunk_embeddings.append(chunk_emb.cpu().tolist())
+                    
+                return chunk_embeddings
+            except Exception as e:
+                print(f"[WARNING] Local late chunking embedding execution failed: {e}. Falling back to JINA API.", flush=True)
+
+        # Fallback to JINA Cloud API for late chunking
+        import requests
+        url = "https://api.jina.ai/v1/embeddings"
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.jina_api_key}"
+        }
+        payload = {
+            "model": self.model_name,
+            "task": task,
+            "normalized": True,
+            "input": [c["text"] for c in chunks],
+            "late_chunking": True
+        }
+        resp = requests.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
+        return [item["embedding"] for item in data["data"]]
 
 
 class PineconeRAGManager:
@@ -148,14 +190,19 @@ class PineconeRAGManager:
         index = self.get_index(index_name)
         records = []
         for idx, (chunk, embedding) in enumerate(zip(chunks, embeddings)):
+            metadata = {
+                "doc_id": doc_id,
+                "chunk_index": idx,
+                "text": chunk["text"]
+            }
+            # Merge any other keys present in the chunk dictionary
+            for k, v in chunk.items():
+                if k not in ["text"]:
+                    metadata[k] = v
             records.append({
                 "id": f"{doc_id}#chunk{idx}",
                 "values": embedding,
-                "metadata": {
-                    "doc_id": doc_id,
-                    "chunk_index": idx,
-                    "text": chunk["text"]
-                }
+                "metadata": metadata
             })
             
         # Upsert records in batch
@@ -192,3 +239,34 @@ class PineconeRAGManager:
         # Delete using metadata filter
         index.delete(filter={"doc_id": {"$eq": doc_id}}, namespace=namespace)
         print(f"Deleted all chunks for document '{doc_id}' in namespace '{namespace}'.")
+
+
+if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding='utf-8')
+    print("Testing LateChunkingEmbedder...")
+    embedder = LateChunkingEmbedder(model_name="jina-embeddings-v5-text-small")
+    
+    test_text = (
+        "Quyền lợi bảo hiểm xã hội rất quan trọng. "
+        "Người lao động cần nắm rõ điều kiện hưởng trợ cấp thai sản. "
+        "Thời gian đóng BHXH tối thiểu là 6 tháng."
+    )
+
+    # Chunking
+    chunks = embedder.chunk_text_by_sentences(test_text)
+    print(f"\nGenerated {len(chunks)} sentence chunks:")
+    for idx, c in enumerate(chunks):
+        print(f"  [{idx}] ({c['start_char']} -> {c['end_char']}): {c['text']}")
+        
+    # Embedding
+    print("\nEmbedding chunks using Late Chunking...")
+    try:
+        embeddings = embedder.embed_late_chunking(test_text, chunks)
+        print(f"Successfully generated {len(embeddings)} vectors.")
+        print(f"Vector dimensions: {len(embeddings[0])}")
+        print(f"Sample values of first chunk vector (first 5 dimensions): {embeddings[0][:5]}")
+    except Exception as e:
+        print(f"Late chunking embedding failed: {e}")
+
+

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from .chunking import _dot
-from .embeddings import _mock_embed
+from .embeddings import get_active_embedder
 from .models import Document
 
 
@@ -20,7 +20,7 @@ class EmbeddingStore:
         collection_name: str = "documents",
         embedding_fn: Callable[[str], list[float]] | None = None,
     ) -> None:
-        self._embedding_fn = embedding_fn or _mock_embed
+        self._embedding_fn = embedding_fn or get_active_embedder()
         self._collection_name = collection_name
         self._use_chroma = False
         self._store: list[dict[str, Any]] = []

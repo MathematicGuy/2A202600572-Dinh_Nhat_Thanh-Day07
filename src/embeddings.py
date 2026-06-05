@@ -8,22 +8,22 @@ OPENAI_EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_PROVIDER_ENV = "EMBEDDING_PROVIDER"
 
 
-class MockEmbedder:
-    """Deterministic embedding backend used by tests and default classroom runs."""
+# class MockEmbedder:
+#     """Deterministic embedding backend used by tests and default classroom runs."""
 
-    def __init__(self, dim: int = 64) -> None:
-        self.dim = dim
-        self._backend_name = "mock embeddings fallback"
+#     def __init__(self, dim: int = 64) -> None:
+#         self.dim = dim
+#         self._backend_name = "mock embeddings fallback"
 
-    def __call__(self, text: str) -> list[float]:
-        digest = hashlib.md5(text.encode()).hexdigest()
-        seed = int(digest, 16)
-        vector = []
-        for _ in range(self.dim):
-            seed = (seed * 1664525 + 1013904223) & 0xFFFFFFFF
-            vector.append((seed / 0xFFFFFFFF) * 2 - 1)
-        norm = math.sqrt(sum(value * value for value in vector)) or 1.0
-        return [value / norm for value in vector]
+#     def __call__(self, text: str) -> list[float]:
+#         digest = hashlib.md5(text.encode()).hexdigest()
+#         seed = int(digest, 16)
+#         vector = []
+#         for _ in range(self.dim):
+#             seed = (seed * 1664525 + 1013904223) & 0xFFFFFFFF
+#             vector.append((seed / 0xFFFFFFFF) * 2 - 1)
+#         norm = math.sqrt(sum(value * value for value in vector)) or 1.0
+#         return [value / norm for value in vector]
 
 
 class LocalEmbedder:
@@ -58,4 +58,26 @@ class OpenAIEmbedder:
         return [float(value) for value in response.data[0].embedding]
 
 
-_mock_embed = MockEmbedder()
+def get_active_embedder():
+    import os
+    from dotenv import load_dotenv
+    load_dotenv(override=False)
+    provider = os.getenv("EMBEDDING_PROVIDER", "openai").strip().lower()
+    if provider == "local":
+        return LocalEmbedder()
+    return OpenAIEmbedder()
+
+
+if __name__ == "__main__":
+    import os
+    from dotenv import load_dotenv
+    load_dotenv()
+    print("Testing OpenAIEmbedder...")
+    print(f"OPENAI_API_KEY present: {'OPENAI_API_KEY' in os.environ}")
+    try:
+        embedder = OpenAIEmbedder()
+        vector = embedder("Test query for OpenAI Embedder")
+        print(f"Success! Vector length: {len(vector)}")
+        print(f"First 5 dimensions: {vector[:5]}")
+    except Exception as e:
+        print(f"Failed: {e}")
