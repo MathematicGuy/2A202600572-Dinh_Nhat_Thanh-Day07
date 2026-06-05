@@ -14,6 +14,8 @@ No math required — explain conceptually:
 - Why is cosine similarity preferred over Euclidean distance for text embeddings?
 
 > **Ghi kết quả vào:** Report — Section 1 (Warm-up)
+- 2 chunks có độ tương đồng cosine cao nghĩa là chúng tương đồng về mặt ngữ nghĩa dựa theo mô hình Embedding. 
+- Ví dụ: "I love this product" and "I hate this product
 
 ---
 
@@ -31,7 +33,7 @@ No math required — explain conceptually:
 
 Implement all TODOs in `src/chunking.py`, `src/store.py`, và `src/agent.py`. `Document` dataclass và `FixedSizeChunker` đã được implement sẵn làm ví dụ — đọc kỹ để hiểu pattern trước khi implement phần còn lại.
 
-Run `pytest tests/` to check progress.
+Run `pytest tests/` to check progress.![alt text](image.png)
 
 ### Checklist
 - [x] `Document` dataclass — ĐÃ IMPLEMENT SẴN

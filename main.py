@@ -27,7 +27,6 @@ SAMPLE_FILES = [
     "data/vi_retrieval_notes.md",
 ]
 
-
 def load_documents_from_files(file_paths: list[str]) -> list[Document]:
     """Load documents from file paths for the manual demo."""
     allowed_extensions = {".md", ".txt"}
@@ -102,7 +101,7 @@ def run_manual_demo(question: str | None = None, sample_files: list[str] | None 
 
     store = EmbeddingStore(collection_name="manual_test_store", embedding_fn=embedder)
     store.add_documents(docs)
-
+    
     print(f"\nStored {store.get_collection_size()} documents in EmbeddingStore")
     print("\n=== EmbeddingStore Search Test ===")
     print(f"Query: {query}")
@@ -126,3 +125,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+    
